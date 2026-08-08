@@ -202,10 +202,11 @@ function initScrollReveal(prefersReducedMotion) {
 /* ---------------------------------------------------------------
    7. CONTACT FORM
    Validates the form fields with plain JavaScript (no library),
-   shows inline error messages, and — once valid — opens the
-   visitor's email client with the message pre-filled via a
-   mailto: link. There's no backend, so this keeps the form fully
-   functional without needing a server.
+   shows inline error messages, and — once valid — sends the data
+   to Web3Forms, which forwards it straight to the portfolio
+   owner's inbox. No backend server needed on our end, and it
+   works for every visitor regardless of what's installed on
+   their computer (unlike a mailto: link).
 --------------------------------------------------------------- */
 function initContactForm() {
   const form = document.getElementById("contactForm");
@@ -215,10 +216,11 @@ function initContactForm() {
   const emailInput = document.getElementById("email");
   const messageInput = document.getElementById("message");
   const statusEl = document.getElementById("formStatus");
+  const submitBtn = form.querySelector("button[type='submit']");
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     statusEl.textContent = "";
     statusEl.classList.remove("is-error");
@@ -252,18 +254,34 @@ function initContactForm() {
       return;
     }
 
-    // Build a mailto: link so the message opens in the visitor's own
-    // email client, addressed to the portfolio owner.
-    const subject = encodeURIComponent(`Freelance inquiry from ${nameInput.value.trim()}`);
-    const body = encodeURIComponent(
-      `${messageInput.value.trim()}\n\n— ${nameInput.value.trim()} (${emailInput.value.trim()})`
-    );
-    const mailtoLink = `mailto:pakingankpc@gmail.com?subject=${subject}&body=${body}`;
+    // Send the form data to Web3Forms so it lands in the owner's
+    // inbox — no backend server needed on our end.
+    statusEl.textContent = "Sending your message…";
+    statusEl.classList.remove("is-error");
+    submitBtn.disabled = true;
 
-    window.location.href = mailtoLink;
+    try {
+      const formData = new FormData(form);
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json();
 
-    statusEl.textContent = "Opening your email app to send the message…";
-    form.reset();
+      if (result.success) {
+        statusEl.textContent = "Thanks! Your message has been sent.";
+        statusEl.classList.remove("is-error");
+        form.reset();
+      } else {
+        statusEl.textContent = "Something went wrong. Please try emailing me directly.";
+        statusEl.classList.add("is-error");
+      }
+    } catch (error) {
+      statusEl.textContent = "Something went wrong. Please try emailing me directly.";
+      statusEl.classList.add("is-error");
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
 
   // Clear a field's error as soon as the visitor starts fixing it
