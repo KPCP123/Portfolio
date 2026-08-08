@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiel Paulo Pakingan — Web Developer</title>
+  <meta name="description"
+    content="Portfolio of Kiel Paulo Pakingan, a web developer available for freelance work. View projects, skills, and get in touch.">
+
+  <!-- No external fonts or libraries are used. The look comes entirely from
+       system fonts (monospace for the "terminal" feel, sans-serif for body text)
+       styled in style.css. This keeps the page fast and dependency-free. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Skip link: lets keyboard / screen-reader users jump past the nav
+       straight to the main content. It's invisible until it receives focus. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================= HEADER / NAV ============================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo" aria-label="Kiel Paulo Pakingan, home">
+        <span class="logo-bracket">&lt;</span>KP<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <!-- Hamburger button, only shown on small screens (see CSS).
+           aria-expanded is toggled by JS so screen readers know the menu state. -->
+      <button class="nav-toggle" id="navToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="#about" class="nav-link" data-nav-link>about</a></li>
+          <li><a href="#work" class="nav-link" data-nav-link>work</a></li>
+          <li><a href="#skills" class="nav-link" data-nav-link>skills</a></li>
+          <li><a href="#contact" class="nav-link nav-link--cta" data-nav-link>contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================= HERO ============================= -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="wrap hero-inner">
+
+        <!-- Typed terminal-style intro lines. The real text is in the DOM
+             from the start (so it works with JS disabled / for screen readers);
+             JavaScript just animates the *reveal* on top of it. -->
+        <p class="terminal-line" data-typewriter>
+          <span class="terminal-prompt">visitor@portfolio</span><span class="terminal-colon">:~$</span>
+          <span class="terminal-text">whoami</span>
+        </p>
+
+        <!-- The ASCII banner is decorative — it's hidden from assistive tech
+             because the real name is announced by the <h1> just below it. -->
+        <pre class="ascii-banner" aria-hidden="true" data-ascii>
+█   █ ███ 
+█  █  █  █ 
+███   ███  
+█  █  █    
+█   █ █    
+        </pre>
+
+        <h1 class="hero-name">Kiel Paulo Pakingan</h1>
+
+        <p class="hero-role">
+          <span class="hero-role-prompt">&gt;</span>
+          Web Developer, based in Imus, Cavite, PH — open to freelance work
+        </p>
+
+        <p class="hero-desc">
+          I build clean, functional websites and interfaces, and I'm quick to pick up
+          new tools, AI-assisted workflows included, to get projects done well.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn--primary">View my work</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Small scroll hint, purely decorative -->
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint-line"></span>
+        scroll
+      </div>
+    </section>
+
+    <!-- ============================= ABOUT ============================= -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="wrap">
+        <p class="section-eyebrow">01 — about</p>
+        <h2 id="about-heading" class="section-title">A little about me</h2>
+
+        <div class="about-grid">
+          <!-- "about.txt" terminal-window card -->
+          <div class="window-card about-card">
+            <div class="window-chrome">
+              <span class="window-dot" aria-hidden="true"></span>
+              <span class="window-dot" aria-hidden="true"></span>
+              <span class="window-dot" aria-hidden="true"></span>
+              <span class="window-title">about.txt</span>
+            </div>
+
+            <div class="window-body">
+              <p>
+                I'm an adaptable, detail-oriented developer with hands-on experience across
+                web development, data entry, and administrative support. I care about getting
+                the small things right, accurate data, clear layouts, and code that's easy
+                to follow.
+              </p>
+              <p>
+                I'm comfortable using AI tools and modern productivity platforms to work
+                efficiently and collaborate with teams, and I'm a fast learner who's flexible
+                across a range of tasks. Right now I'm seeking part-time, tech-related freelance
+                work where I can apply what I know while continuing to grow.
+              </p>
+              <p>
+                I'm also drawn to the open source community and how people build things for
+                each other, not just for a paycheck. It's something I want to be a bigger part
+                of I'm working toward building my own project that other developers or
+                users can actually get value from.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Quick facts side panel -->
+          <dl class="fact-list">
+            <div class="fact">
+              <dt>Location</dt>
+              <dd>Imus, Cavite, Philippines</dd>
+            </div>
+            <div class="fact">
+              <dt>Availability</dt>
+              <dd>Part-time, freelance</dd>
+            </div>
+            <div class="fact">
+              <dt>Focus</dt>
+              <dd>Front-end web development</dd>
+            </div>
+            <div class="fact">
+              <dt>Education</dt>
+              <dd>National College of Science and Technology</dd>
+            </div>
+            <div class="fact">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/KPCP123" class="text-link" target="_blank"
+                  rel="noopener noreferrer">github.com/KPCP123</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PROJECTS ============================= -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="wrap">
+        <p class="section-eyebrow">02 — work</p>
+        <h2 id="work-heading" class="section-title">Selected projects</h2>
+        <p class="section-lede">
+          A couple of front-end builds where I worked on layout, styling, and page structure.
+        </p>
+
+        <div class="project-grid">
+
+          <!-- Project 1 -->
+          <article class="project-card">
+            <a class="project-link" href="https://galleria-photographica.netlify.app/" target="_blank"
+              rel="noopener noreferrer">
+              <div class="project-thumb">
+                <img src="images/GalleriaPhotographica.png" alt="" class="project-thumb-img">
+              </div>
+              <div class="project-info">
+                <h3 class="project-title">Galleria Photographica</h3>
+                <p class="project-desc">
+                  A photography showcase site. I structured the main page layout, shaped the
+                  overall visual design, and styled components with CSS for a consistent look
+                  across pages.
+                </p>
+                <ul class="project-tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <span class="project-cta">View live site <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <a class="project-link" href="https://1-5-virtual-museum.netlify.app/" target="_blank"
+              rel="noopener noreferrer">
+              <div class="project-thumb">
+                <img src="images/VirtualMuseum.png" alt="" class="project-thumb-img">
+              </div>
+              <div class="project-info">
+                <h3 class="project-title">Virtual Museum</h3>
+                <p class="project-desc">
+                  An interactive virtual museum page. I built and populated an individual HTML
+                  page with structured content and images, and merged changes into the project
+                  repository with Git.
+                </p>
+                <ul class="project-tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Git</li>
+                </ul>
+                <span class="project-cta">View live site <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <a class="project-link" href="https://web-invitation-swart.vercel.app/" target="_blank"
+              rel="noopener noreferrer">
+              <div class="project-thumb">
+                <img src="images/WebInvitation.png" alt="Montessa's Five Decades invitation card, showing an RSVP form on a starry navy background" class="project-thumb-img">
+              </div>
+              <div class="project-info">
+                <h3 class="project-title">Montessa's Five Decades</h3>
+                <p class="project-desc">
+                  A digital invitation for my aunt's 50th birthday, with RSVP tracking. I built the
+                  accept/decline flow, connected it to a live database, and put together an admin
+                  dashboard to view and manage guest responses in real time.
+                </p>
+                <ul class="project-tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>Supabase</li>
+                  <li>Vercel</li>
+                </ul>
+                <span class="project-cta">View live site <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= SKILLS ============================= -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="wrap">
+        <p class="section-eyebrow">03 — skills</p>
+        <h2 id="skills-heading" class="section-title">Tools I work with</h2>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-group-title">Languages</h3>
+            <ul class="skill-tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>C++</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">AI tools</h3>
+            <ul class="skill-tags">
+              <li>GitHub Copilot</li>
+              <li>Claude</li>
+              <li>Kimi</li>
+              <li>Grok</li>
+              <li>ChatGPT</li>
+              <li>Gemini</li>
+              <li>Grammarly</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Workflow</h3>
+            <ul class="skill-tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>GitHub Desktop</li>
+              <li>Netlify</li>
+              <li>Vercel</li>
+              <li>Supabase</li>
+              <li>Notion</li>
+              <li>Google Workspace</li>
+              <li>Microsoft 365</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Design</h3>
+            <ul class="skill-tags">
+              <li>Canva</li>
+              <li>CapCut</li>
+              <li>Inshot</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CONTACT ============================= -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <p class="section-eyebrow">04 — contact</p>
+        <h2 id="contact-heading" class="section-title">Let's work together</h2>
+        <p class="section-lede">
+          Have a project in mind? Send a message below, or reach out directly.
+        </p>
+
+        <div class="contact-grid">
+
+          <!-- Direct contact details -->
+          <div class="contact-details">
+            <div class="window-card">
+              <div class="window-chrome">
+                <span class="window-dot" aria-hidden="true"></span>
+                <span class="window-dot" aria-hidden="true"></span>
+                <span class="window-dot" aria-hidden="true"></span>
+                <span class="window-title">contact.info</span>
+              </div>
+              <div class="window-body">
+                <ul class="contact-list">
+                  <li>
+                    <span class="contact-label">Email</span>
+                    <div class="contact-value-row">
+                      <a href="mailto:pakingankpc@gmail.com" class="text-link">pakingankpc@gmail.com</a>
+                      <button type="button" class="copy-btn" data-copy="pakingankpc@gmail.com"
+                        aria-label="Copy email address">
+                        Copy
+                      </button>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="contact-label">Phone</span>
+                    <a href="tel:+639695898688" class="text-link">+63 969 589 8688</a>
+                  </li>
+                  <li>
+                    <span class="contact-label">Location</span>
+                    <span>Imus, Cavite, Philippines</span>
+                  </li>
+                  <li>
+                    <span class="contact-label">GitHub</span>
+                    <a href="https://github.com/KPCP123" class="text-link" target="_blank"
+                      rel="noopener noreferrer">github.com/KPCP123</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact form. JavaScript validates it and opens the visitor's
+               email client with the message pre-filled (no backend needed). -->
+          <form class="contact-form" id="contactForm" novalidate>
+            <input type="hidden" name="access_key" value="3d2c47c8-4288-42b8-a116-6f5df050e111">
+            <input type="hidden" name="subject" value="New message from your portfolio site">
+
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <p class="form-error" id="nameError" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <p class="form-error" id="emailError" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+              <p class="form-error" id="messageError" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">Send message</button>
+
+            <!-- Live region: JS writes success/error text here for all users,
+                 and it's announced automatically to screen-reader users. -->
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year"></span> Kiel Paulo Pakingan. Built from scratch, no frameworks.</p>
+      <a href="https://github.com/KPCP123" class="text-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
